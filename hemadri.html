@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemadri Goud - Data Science Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cyber Grid Background */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(#4ecbff 0.5px, transparent 0.5px),
+                linear-gradient(90deg, #4ecbff 0.5px, transparent 0.5px);
+            background-size: 60px 60px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Holographic Particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #4ecbff;
+            border-radius: 50%;
+            opacity: 0.4;
+            filter: blur(1px);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(78, 203, 255, 0.5), 
+                             0 0 40px rgba(78, 203, 255, 0.3), 
+                             0 0 60px rgba(78, 203, 255, 0.2); 
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(78, 203, 255, 0.8), 
+                             0 0 60px rgba(78, 203, 255, 0.5), 
+                             0 0 90px rgba(78, 203, 255, 0.3); 
+            }
+        }
+
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; top: 80%; animation-delay: 0.5s; }
+        .particle:nth-child(3) { left: 30%; top: 40%; animation-delay: 1s; }
+        .particle:nth-child(4) { left: 40%; top: 60%; animation-delay: 1.5s; }
+        .particle:nth-child(5) { left: 50%; top: 30%; animation-delay: 2s; }
+        .particle:nth-child(6) { left: 60%; top: 70%; animation-delay: 2.5s; }
+        .particle:nth-child(7) { left: 70%; top: 50%; animation-delay: 3s; }
+        .particle:nth-child(8) { left: 80%; top: 20%; animation-delay: 3.5s; }
+        .particle:nth-child(9) { left: 90%; top: 80%; animation-delay: 4s; }
+        .particle:nth-child(10) { left: 15%; top: 50%; animation-delay: 4.5s; }
+
+        /* Mouse Glow Effect */
+        .mouse-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #4ecbff 0%, transparent 70%);
+            pointer-events: none;
+            opacity: 0.2;
+            filter: blur(60px);
+            transition: all 0.5s ease-out;
+            z-index: 3;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+        }
+
+        .ambient-halo-1 {
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 400px;
+            height: 400px;
+            background: #4ecbff;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+        }
+
+        .ambient-halo-2 {
+            position: absolute;
+            bottom: 25%;
+            right: 25%;
+            width: 320px;
+            height: 320px;
+            background: #0080ff;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, #4ecbff, #7de3ff, #4ecbff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s infinite ease-in-out;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: #4ecbff;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 48px;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(78, 203, 255, 0.2);
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(78, 203, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 128px;
+            height: 128px;
+            background: rgba(78, 203, 255, 0.05);
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 128px;
+            height: 128px;
+            background: rgba(78, 203, 255, 0.05);
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .glass-card p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #d1d5db;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(90deg, #4ecbff, #7de3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(78, 203, 255, 0.2);
+            border-radius: 24px;
+            padding: 56px;
+            box-shadow: 0 0 80px rgba(78, 203, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+            max-width: 1200px;
+        }
+
+        .about-glow-1 {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 256px;
+            height: 256px;
+            background: rgba(78, 203, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .about-glow-2 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 256px;
+            height: 256px;
+            background: rgba(0, 128, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .about-flex {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar-frame {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar-outer {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4ecbff, #0080ff);
+            padding: 2px;
+            position: relative;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4ecbff, #7de3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(78, 203, 255, 0.3);
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .neon-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(78, 203, 255, 0.4), transparent);
+            margin: 24px 0;
+        }
+
+        .about-text p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #e5e7eb;
+            line-height: 1.8;
+        }
+
+        .about-text .highlight {
+            color: #4ecbff;
+            font-weight: 600;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+        }
+
+        .project-card {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(78, 203, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(78, 203, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .project-card:nth-child(2) { animation-delay: 1s; }
+        .project-card:nth-child(3) { animation-delay: 2s; }
+        .project-card:nth-child(4) { animation-delay: 3s; }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 80px rgba(78, 203, 255, 0.2);
+            border-color: rgba(78, 203, 255, 0.4);
+        }
+
+        .project-chart {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 64px;
+            height: 64px;
+            opacity: 0.1;
+            transition: opacity 0.5s ease;
+        }
+
+        .project-card:hover .project-chart {
+            opacity: 0.2;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(78, 203, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: #4ecbff;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover h3 {
+            color: #7de3ff;
+        }
+
+        .project-card p {
+            color: #9ca3af;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(78, 203, 255, 0), rgba(78, 203, 255, 0.4), rgba(78, 203, 255, 0));
+            margin-top: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-divider {
+            background: linear-gradient(90deg, rgba(78, 203, 255, 0), rgba(78, 203, 255, 0.6), rgba(78, 203, 255, 0));
+        }
+
+        /* Skills Section */
+        .skills-dashboard {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(78, 203, 255, 0.2);
+            border-radius: 24px;
+            padding: 56px;
+            box-shadow: 0 0 80px rgba(78, 203, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+            max-width: 1100px;
+        }
+
+        .skills-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: rgba(78, 203, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-chip {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(78, 203, 255, 0.3);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(78, 203, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-chip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(78, 203, 255, 0), rgba(78, 203, 255, 0.05), rgba(78, 203, 255, 0));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-chip:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(78, 203, 255, 0.2);
+            border-color: rgba(78, 203, 255, 0.5);
+        }
+
+        .skill-chip:hover::before {
+            opacity: 1;
+        }
+
+        .skill-chip span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4ecbff;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+
+        .skill-chip:hover span {
+            color: #7de3ff;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .contact-card {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(78, 203, 255, 0.2);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 0 80px rgba(78, 203, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-glow-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 192px;
+            height: 192px;
+            background: rgba(78, 203, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .contact-glow-2 {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 192px;
+            height: 192px;
+            background: rgba(78, 203, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-link {
+            width: 96px;
+            height: 96px;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(78, 203, 255, 0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4ecbff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(78, 203, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-link:hover {
+            transform: scale(1.1);
+            border-color: rgba(78, 203, 255, 0.6);
+            box-shadow: 0 0 40px rgba(78, 203, 255, 0.3);
+            color: #7de3ff;
+        }
+
+        .contact-link:hover::before {
+            opacity: 1;
+        }
+
+        .contact-link svg {
+            width: 32px;
+            height: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(78, 203, 255, 0.2);
+            backdrop-filter: blur(20px);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            position: relative;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4ecbff, #7de3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+        }
+
+        .footer-logo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(78, 203, 255, 0.2);
+            filter: blur(30px);
+            z-index: -1;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(78, 203, 255, 0.5), transparent);
+            max-width: 600px;
+            margin: 24px auto;
+        }
+
+        footer p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 20px;
+            }
+
+            .glass-card {
+                padding: 32px 24px;
+            }
+
+            .about-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .avatar-outer {
+                width: 160px;
+                height: 160px;
+            }
+
+            .avatar-inner {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .skills-dashboard,
+            .contact-card {
+                padding: 32px 24px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-links {
+                gap: 20px;
+            }
+
+            .contact-link {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cyber Grid -->
+    <div class="cyber-grid"></div>
+
+    <!-- Holographic Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Mouse Glow -->
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="ambient-halo-1"></div>
+        <div class="ambient-halo-2"></div>
+        <div class="container">
+            <h1 class="hero-title">HEMADRI GOUD</h1>
+            <p class="hero-subtitle">Data Science</p>
+            <div class="glass-card">
+                <p>Passionate about analytics, machine learning, and building data-driven solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section>
+  <div class="container">
+    <h2 class="section-title">ABOUT ME</h2>
+
+    <div class="about-content">
+      <div class="about-glow-1"></div>
+      <div class="about-glow-2"></div>
+
+      <div class="about-flex">
+
+        <!-- REPLACED AVATAR WITH SPLINE EMBED -->
+        <div class="avatar-frame" style="width:260px; height:260px; border-radius:20px; overflow:hidden;">
+          <iframe 
+            src="https://my.spline.design/nexbotrobotcharacterconcept-h7dPOgxgn02nWez1FJxXYIXg/" 
+            frameborder="0"
+            width="100%" 
+            height="100%"
+            style="border:none; outline:none;">
+          </iframe>
+        </div>
+
+        <div class="about-text">
+          <div class="neon-divider"></div>
+
+          <p>
+            I am <span class="highlight">Hemadri Goud</span>, a Data Science student from 
+            <span class="highlight">Dr. K. V. Subba Reddy Institute of Technology</span>, who loves 
+            uncovering insights through data visualization and Python programming. 
+            I enjoy turning complex data into clear, meaningful stories and growing my skills 
+            to build smart, data-driven solutions.
+          </p>
+
+          <div class="neon-divider"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME BUTTON -->
+<div class="resume-btn-wrapper">
+  <a href="https://drive.google.com/file/d/12XHBnPlTeiUnAiEcAKyrX-DIDfsWjGnJ/view?usp=drivesdk" target="_blank" class="resume-btn">
+    
+    <!-- Icon -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="12" y1="18" x2="12" y2="12"/>
+      <polyline points="9 15 12 18 15 15"/>
+    </svg>
+
+    <span>Download Resume</span>
+  </a>
+</div>
+
+<style>
+  .resume-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 80px 0 40px;
+  }
+
+  .resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 36px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #4ecbff;
+    text-decoration: none;
+
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(78,203,255,0.35);
+    box-shadow: 0 0 40px rgba(78,203,255,0.15);
+
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resume-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(78,203,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .resume-btn:hover {
+    transform: translateY(-6px);
+    color: #7de3ff;
+    box-shadow: 0 0 70px rgba(78,203,255,0.3);
+    border-color: rgba(78,203,255,0.6);
+  }
+
+  .resume-btn:hover::before {
+    opacity: 1;
+  }
+
+  .resume-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 600px) {
+    .resume-btn {
+      padding: 16px 28px;
+      font-size: 0.95rem;
+    }
+  }
+</style>
+
+
+    <!-- EDUCATION SECTION (Single Summary Card) -->
+<section>
+  <div class="container">
+    <h2 class="section-title">EDUCATION</h2>
+
+    <style>
+      .education-summary-card {
+        max-width: 900px;
+        margin: 0 auto;
+        backdrop-filter: blur(20px);
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(78,203,255,0.2);
+        border-radius: 24px;
+        padding: 48px;
+        box-shadow: 0 0 60px rgba(78,203,255,0.12);
+        position: relative;
+        overflow: hidden;
+        animation: float 12s infinite ease-in-out;
+        transition: all 0.5s ease;
+      }
+
+      .education-summary-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(78,203,255,0.4);
+        box-shadow: 0 0 80px rgba(78,203,255,0.22);
+      }
+
+      .education-chart-icon {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 70px;
+        height: 70px;
+        opacity: 0.1;
+        transition: opacity 0.4s ease;
+      }
+
+      .education-summary-card:hover .education-chart-icon {
+        opacity: 0.22;
+      }
+
+      .education-text {
+        font-size: 1.15rem;
+        color: #d1d5db;
+        line-height: 1.7;
+      }
+
+      .education-item-title {
+        color: #4ecbff;
+        font-weight: 600;
+        margin-top: 18px;
+        margin-bottom: 6px;
+        font-size: 1.25rem;
+      }
+
+      .education-item-sub {
+        color: #9ca3af;
+        margin-bottom: 8px;
+      }
+
+      .education-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(78,203,255,0.4), transparent);
+        margin: 24px 0;
+      }
+
+      @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @media (max-width: 700px) {
+        .education-summary-card { padding: 32px; }
+      }
+    </style>
+
+    <div class="education-summary-card">
+
+      <!-- Chart Icon -->
+      <svg class="education-chart-icon" viewBox="0 0 100 100" fill="none">
+        <polyline points="10,80 30,60 50,70 70,40 90,50"
+                  stroke="#4ecbff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- EDUCATION SUMMARY CONTENT -->
+      <div class="education-text">
+
+        <div class="education-item-title">B.Tech in Data science</div>
+        <div class="education-item-sub">Dr. K.V. Subba Reddy Institute of Technology, Kurnool</div>
+
+        <div class="education-divider"></div>
+
+        <div class="education-item-title">Intermediate (MPC)</div>
+        <div class="education-item-sub">Government Junior College, B.Camp, Kurnool</div>
+
+        <div class="education-divider"></div>
+
+        <div class="education-item-title">SSC</div>
+        <div class="education-item-sub">Z.P. High School, Kurnool</div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- SKILLS SECTION -->
+
+<!-- SKILLS SECTION (Project-Card Style, No Horizontal Scroll) -->
+<section>
+  <div class="container">
+    <h2 class="section-title">SKILLS</h2>
+
+    <style>
+      .skills-grid-project {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .skill-card-project {
+        backdrop-filter: blur(20px);
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(78,203,255,0.2);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 0 50px rgba(78,203,255,0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        animation: float 12s infinite ease-in-out;
+      }
+
+      /* Staggered animation like Projects */
+      .skill-card-project:nth-child(2) { animation-delay: 1s; }
+      .skill-card-project:nth-child(3) { animation-delay: 2s; }
+      .skill-card-project:nth-child(4) { animation-delay: 3s; }
+      .skill-card-project:nth-child(5) { animation-delay: 4s; }
+      .skill-card-project:nth-child(6) { animation-delay: 5s; }
+
+      .skill-card-project:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 0 80px rgba(78,203,255,0.2);
+        border-color: rgba(78,203,255,0.4);
+      }
+
+      .skill-project-chart {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 64px;
+        height: 64px;
+        opacity: 0.1;
+        transition: opacity 0.5s ease;
+      }
+
+      .skill-card-project:hover .skill-project-chart { opacity: 0.2; }
+
+      .skill-title {
+        font-size: 1.5rem;
+        color: #4ecbff;
+        margin-bottom: 14px;
+        font-weight: 600;
+      }
+
+      .skill-desc {
+        color: #9ca3af;
+        line-height: 1.7;
+        font-size: 0.95rem;
+      }
+
+      .skill-divider {
+        height: 1px;
+        background: linear-gradient(90deg, rgba(78,203,255,0), rgba(78,203,255,0.4), rgba(78,203,255,0));
+        margin-top: 16px;
+      }
+
+      .skill-logo-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+
+      .skill-logo-box svg {
+        width: 36px;
+        height: 36px;
+      }
+    </style>
+
+    <!-- Skills Grid -->
+    <div class="skills-grid-project">
+
+      <!-- Python -->
+      <div class="skill-card-project">
+        <svg class="skill-project-chart" viewBox="0 0 100 100">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+        </svg>
+
+        <div class="skill-logo-box">
+          <svg viewBox="0 0 24 24">
+            <path fill="#FFD43B" d="M12 0c-1.326 0-2.402.966-2.402 2.158v1.479h4.804V2.158C14.402.966 13.326 0 12 0"/>
+            <path fill="#306998" d="M7.2 3.637h9.6c1.326 0 2.402 1.017 2.402 2.243v4.486c0 1.226-1.076 2.243-2.402 2.243H7.2c-1.326 0-2.402-1.017-2.402-2.243V5.88C4.798 4.654 5.874 3.637 7.2 3.637z"/>
+          </svg>
+        </div>
+
+        <h3 class="skill-title">Python</h3>
+        <p class="skill-desc">Programming language used for automation, data analysis, scripting, and ML tasks.</p>
+        <div class="skill-divider"></div>
+      </div>
+
+      <!-- SQL -->
+      <div class="skill-card-project">
+        <svg class="skill-project-chart" viewBox="0 0 100 100">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+        </svg>
+
+        <div class="skill-logo-box">
+          <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="1.8">
+            <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+            <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+            <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+          </svg>
+        </div>
+
+        <h3 class="skill-title">SQL</h3>
+        <p class="skill-desc">Working with relational databases, joins, aggregation, and complex query building.</p>
+        <div class="skill-divider"></div>
+      </div>
+
+      <!-- Power BI -->
+      <div class="skill-card-project">
+        <svg class="skill-project-chart" viewBox="0 0 100 100">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+        </svg>
+
+        <div class="skill-logo-box">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="10" width="3" height="10" fill="#F2C811"/>
+            <rect x="8" y="6" width="3" height="14" fill="#F2C811"/>
+            <rect x="13" y="3" width="3" height="17" fill="#F2C811"/>
+            <rect x="18" y="8" width="3" height="12" fill="#F2C811"/>
+          </svg>
+        </div>
+
+        <h3 class="skill-title">Power BI</h3>
+        <p class="skill-desc">Building dashboards, data modeling, and DAX calculations for visual analytics.</p>
+        <div class="skill-divider"></div>
+      </div>
+
+      <!-- NumPy -->
+      <div class="skill-card-project">
+        <svg class="skill-project-chart" viewBox="0 0 100 100">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+        </svg>
+
+        <div class="skill-logo-box">
+          <svg viewBox="0 0 24 24">
+            <path fill="#4D77CF" d="M3 4l9 8 9-8v16H3z"/>
+          </svg>
+        </div>
+
+        <h3 class="skill-title">NumPy</h3>
+        <p class="skill-desc">Core numerical computing library used for fast array-based operations.</p>
+        <div class="skill-divider"></div>
+      </div>
+
+      <!-- Pandas -->
+      <div class="skill-card-project">
+        <svg class="skill-project-chart" viewBox="0 0 100 100">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+        </svg>
+
+        <div class="skill-logo-box">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="3" width="3" height="16" fill="#150458"/>
+            <rect x="10" y="6" width="3" height="14" fill="#8C19E6"/>
+            <rect x="15" y="3" width="3" height="16" fill="#150458"/>
+          </svg>
+        </div>
+
+        <h3 class="skill-title">Pandas</h3>
+        <p class="skill-desc">Data cleaning, manipulation, and feature engineering with DataFrames.</p>
+        <div class="skill-divider"></div>
+      </div>
+
+      <!-- MS Word -->
+      <div class="skill-card-project">
+        <svg class="skill-project-chart" viewBox="0 0 100 100">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+        </svg>
+
+        <div class="skill-logo-box">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" fill="#2B579A"/>
+            <path fill="#fff" d="M7 8l2 8 2-8 2 8 2-8"/>
+          </svg>
+        </div>
+
+        <h3 class="skill-title">MS Word</h3>
+        <p class="skill-desc">Documentation, report writing, and formatting for professional output.</p>
+        <div class="skill-divider"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- Projects Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">PROJECTS</h2>
+            <div class="projects-grid">
+                <div class="project-card"
+                onclick="window.open(
+       'https://www.linkedin.com/posts/hemadri-goud-05a5532a1_kiro-voiceassistant-ai-activity-7366849747287998465-tXCU?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEjftYYBd7z1Owdi2ghIVeJbsyHOteH5WJc',
+       '_blank'
+     )">
+                    <svg class="project-chart" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                     
+
+                       <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+                        <circle cx="30" cy="60" r="3" fill="#4ecbff"/>
+                        <circle cx="50" cy="70" r="3" fill="#4ecbff"/>
+                        <circle cx="70" cy="40" r="3" fill="#4ecbff"/>
+                    </svg>
+                    <h3>Kiro ai voice & video </h3>
+                    <p>Kiro is  an AI-powered voice assistant that understands voice commands using NLP.
+                          It also performs video recognition using computer vision techniques.
+                    </p>
+                    <div class="project-divider"></div>
+                    
+                </div>
+
+                <div class="project-card"
+                onclick="window.open(
+       'https://www.linkedin.com/posts/hemadri-goud-05a5532a1_chatbot-n8n-automation-activity-7362892706198556672-kQoe?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEjftYYBd7z1Owdi2ghIVeJbsyHOteH5WJc',
+       '_blank'
+     )"> 
+                    <svg class="project-chart" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+                        <circle cx="30" cy="60" r="3" fill="#4ecbff"/>
+                        <circle cx="50" cy="70" r="3" fill="#4ecbff"/>
+                        <circle cx="70" cy="40" r="3" fill="#4ecbff"/>
+                    </svg>
+                    <h3>n8n small chatbot</h3>
+                    <p>I developed a lightweight chatbot using n8n that handles chat messages, processes inputs through 
+                      automated workflows, and returns relevant responses. This project demonstrates my understanding
+                       of automation, APIs,and workflow orchestration.</p>
+                    <div class="project-divider"></div>
+                </div>
+
+                <div class="project-card"
+                onclick="window.open(
+               'https://www.linkedin.com/posts/hemadri-goud-05a5532a1_dataanalytics-datavisualization-3dvisualization-activity-7362508259154423808-Rf0d?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEjftYYBd7z1Owdi2ghIVeJbsyHOteH5WJc','_blank'
+               )" >
+                   
+               <svg class="project-chart" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+                        <circle cx="30" cy="60" r="3" fill="#4ecbff"/>
+                        <circle cx="50" cy="70" r="3" fill="#4ecbff"/>
+                        <circle cx="70" cy="40" r="3" fill="#4ecbff"/>
+                    </svg>
+                    <h3>3d Interactive Dashboard</h3>
+                    <p>Real-time business intelligence dashboard with dynamic 3d visualizations by using dataset</p>
+                    <div class="project-divider"></div>
+                </div>
+
+                <div class="project-card"
+                onclick="window.open(
+                'https://github.com/HemadriGoud/rock-paper-scissor-game?tab=readme-ov-file#rock-paper-scissor-game','_blank'
+                )">
+              
+                    <svg class="project-chart" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="2"/>
+                        <circle cx="30" cy="60" r="3" fill="#4ecbff"/>
+                        <circle cx="50" cy="70" r="3" fill="#4ecbff"/>
+                        <circle cx="70" cy="40" r="3" fill="#4ecbff"/>
+                    </svg>
+                    <h3>rock-paper-scissor-game</h3>
+                    <p>Built a Rock Paper Scissors game that allows users to play against the computer.</p>
+                    <div class="project-divider"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    
+<!-- ACHIEVEMENTS SECTION -->
+<!-- ACHIEVEMENTS SECTION (project-card style, clickable cards) -->
+<section>
+  <div class="container">
+    <h2 class="section-title">ACHIEVEMENTS</h2>
+
+    <style>
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .achievement-card {
+        display: block; /* anchor wrapper will be used, but keep block style for layout */
+        backdrop-filter: blur(20px);
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(78,203,255,0.2);
+        border-radius: 20px;
+        padding: 36px;
+        box-shadow: 0 0 50px rgba(78,203,255,0.1);
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.5s ease;
+        animation: float 12s infinite ease-in-out;
+      }
+
+      /* stagger animation like projects */
+      .achievement-card:nth-child(1) { animation-delay: 0s; }
+      .achievement-card:nth-child(2) { animation-delay: 1s; }
+      .achievement-card:nth-child(3) { animation-delay: 2s; }
+
+      @keyframes float {
+        0%,100%{ transform: translateY(0); }
+        50%{ transform: translateY(-10px); }
+      }
+
+      .achievement-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 0 80px rgba(78,203,255,0.2);
+        border-color: rgba(78,203,255,0.4);
+      }
+
+      .achievement-chart {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 56px;
+        height: 56px;
+        opacity: 0.08;
+        transition: opacity 0.35s ease;
+      }
+      .achievement-card:hover .achievement-chart { opacity: 0.18; }
+
+      .achievement-thumb {
+        width:100%;
+        height:150px;
+        border-radius:12px;
+        overflow:hidden;
+        margin-bottom:16px;
+        border:1px solid rgba(255,255,255,0.06);
+        background:#0b0b0b;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      }
+      .achievement-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+
+      .achievement-title {
+        font-size:1.2rem;
+        color:#4ecbff;
+        margin: 0 0 8px 0;
+        font-weight:700;
+      }
+
+      .achievement-desc {
+        color:#9ca3af;
+        font-size:0.95rem;
+        line-height:1.6;
+      }
+
+      .achievement-actions {
+        margin-top:14px;
+      }
+
+      .achievement-divider {
+        height:1px;
+        background: linear-gradient(90deg, rgba(78,203,255,0), rgba(78,203,255,0.35), rgba(78,203,255,0));
+        margin-top:16px;
+      }
+
+      /* Logo / small badge */
+      .achievement-badge {
+        width:56px;height:56px;border-radius:12px;display:inline-grid;place-items:center;
+        background: rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);margin-bottom:12px;
+      }
+      .achievement-badge svg { width:36px; height:36px; }
+
+      @media (max-width:700px){
+        .achievement-thumb { height:120px; }
+        .achievement-card { padding:28px; }
+      }
+    </style>
+
+    <div class="achievements-grid">
+
+      <!-- Power BI -->
+      <a class="achievement-card" href="https://drive.google.com/uc?export=download&id=1zTLv3rxrHNpUaLo9aGKGzAVdZrPfsyhy" target="_blank" rel="noopener" aria-label="Open Power BI certificate">
+       
+        <svg class="achievement-chart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <polyline points="12,82 28,58 44,72 60,50 84,36" stroke="#4ecbff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="achievement-thumb">
+          <!-- if you prefer a thumbnail image, use <img src="URL">; fallback: a simple label -->
+          <img src="https://d2o2utebsixu4k.cloudfront.net/media/images/blogs/share_image/af8c07c2-9a76-48b7-9a73-02af14fd65e0.png" alt="Power BI certificate thumbnail">
+        </div>
+
+        <div class="achievement-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="10" width="3" height="10" fill="#F2C811"/><rect x="8" y="6" width="3" height="14" fill="#F2C811"/><rect x="13" y="3" width="3" height="17" fill="#F2C811"/><rect x="18" y="8" width="3" height="12" fill="#F2C811"/></svg>
+        </div>
+
+        <h3 class="achievement-title">Power BI Workshop</h3>
+        <p class="achievement-desc">Certificate of Completion — OfficeMaster. Click to open the full PDF.</p>
+        <div class="achievement-divider"></div>
+      </a>
+
+      <!-- Cognifyz -->
+      <a class="achievement-card" href="https://drive.google.com/uc?export=download&id=19eKr1bieaEqaTmO7Q2GGPAS9iIO_TD3T" target="_blank" rel="noopener" aria-label="Open Cognifyz certificate">
+        <svg class="achievement-chart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <polyline points="10,80 30,60 50,70 70,40 90,50" stroke="#4ecbff" stroke-width="3"/>
+        </svg>
+
+        <div class="achievement-thumb">
+          <img src="https://i.pinimg.com/736x/51/f2/33/51f233f4e9ceab328fda4882eb6457ad.jpg" alt="Cognifyz certificate thumbnail">
+        </div>
+
+        <div class="achievement-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path></svg>
+        </div>
+
+        <h3 class="achievement-title">Cognifyz Internship</h3>
+        <p class="achievement-desc">Data Analysis internship certificate — Click to view the full document.</p>
+        <div class="achievement-divider"></div>
+      </a>
+
+      <!-- n8n -->
+      <a class="achievement-card" href="https://drive.google.com/uc?export=download&id=1PqscmOcbP9zNYqXrQWI6kH9Irkz-4Ek7" target="_blank" rel="noopener" aria-label="Open n8n certificate">
+        <svg class="achievement-chart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <polyline points="14,80 34,60 54,72 74,46 94,56" stroke="#4ecbff" stroke-width="3"/>
+        </svg>
+
+        <div class="achievement-thumb">
+          <img src="https://i.pinimg.com/1200x/c7/14/2c/c7142cae5c7d7ce4dd6b6fa3c9512554.jpg" alt="n8n certificate thumbnail">
+        </div>
+
+        <div class="achievement-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#2B579A"/><path fill="#fff" d="M7 8l2 8 2-8 2 8 2-8"/></svg>
+        </div>
+
+        <h3 class="achievement-title">n8n Course</h3>
+        <p class="achievement-desc">No-Code AI Agent Builder — Certificate available; click to open.</p>
+        <div class="achievement-divider"></div>
+      </a>
+
+        <!-- NPTEL -->
+
+       <a class="achievement-card" href="https://drive.google.com/file/d/1mSgL4L74WxgbG0xvOUTqO150vlUy87TP/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="Open n8n certificate">
+        <svg class="achievement-chart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <polyline points="14,80 34,60 54,72 74,46 94,56" stroke="#4ecbff" stroke-width="3"/>
+        </svg>
+
+        <div class="achievement-thumb">
+          <img src="https://i.pinimg.com/1200x/c9/05/cb/c905cbafaccd695ed81c2d9e4325c55d.jpg" alt="n8n certificate thumbnail">
+        </div>
+
+        <div class="achievement-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#2B579A"/><path fill="#fff" d="M7 8l2 8 2-8 2 8 2-8"/></svg>
+        </div>
+
+        <h3 class="achievement-title">NPTEL (IIT kharagpur)</h3>
+        <p class="achievement-desc">Successfully completed an 8-week NPTEL certification in Internet of Things from IIT Kharagpur — Certificate available; click to open.</p>
+        <div class="achievement-divider"></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Skills Section -->
+
+    <section>
+    <div class="contact-container">
+        <h2 class="section-title">GET IN TOUCH</h2>
+        <div class="contact-card">
+            <div class="contact-glow-1"></div>
+            <div class="contact-glow-2"></div>
+            <div class="contact-links">
+
+                <!-- GitHub -->
+                <a href="https://github.com/HemadriGoud" class="contact-link" aria-label="GitHub" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/hemadri-goud-05a5532a1/" class="contact-link" aria-label="LinkedIn" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:hemadrigoud003@gmail.com" class="contact-link" aria-label="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">HG</div>
+        <div class="footer-divider"></div>
+        <p>© 2025 Hemadri Goud • Data Science</p>
+    </footer>
+
+    <script>
+        // Mouse glow effect
+        const mouseGlow = document.getElementById('mouseGlow');
+        document.addEventListener('mousemove', (e) => {
+            mouseGlow.style.left = (e.clientX - 250) + 'px';
+            mouseGlow.style.top = (e.clientY - 250) + 'px';
+        });
+    </script>
+</body>
+</html>
